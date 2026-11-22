@@ -24,25 +24,25 @@ export async function getSponsors(query: SponsorQuery) {
   const where = {
     ...(q
       ? {
-          OR: [
-            { company: { contains: q } },
-            { industry: { contains: q } },
-            { contactName: { contains: q } },
-            { email: { contains: q } },
-            { phone: { contains: q } },
-            { country: { contains: q } },
-          ],
-        }
+        OR: [
+          { company: { contains: q } },
+          { industry: { contains: q } },
+          { contactName: { contains: q } },
+          { email: { contains: q } },
+          { phone: { contains: q } },
+          { country: { contains: q } },
+        ],
+      }
       : {}),
     ...(query.status ? { status: query.status } : {}),
     ...(query.tier ? { tier: query.tier } : {}),
     ...(query.from || query.to
       ? {
-          createdAt: {
-            ...(query.from ? { gte: query.from } : {}),
-            ...(query.to ? { lte: query.to } : {}),
-          },
-        }
+        createdAt: {
+          ...(query.from ? { gte: query.from } : {}),
+          ...(query.to ? { lte: query.to } : {}),
+        },
+      }
       : {}),
   };
 

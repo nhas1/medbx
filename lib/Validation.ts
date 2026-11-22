@@ -71,6 +71,40 @@ export const BUDGET_RANGES = [
   "unsure",
 ] as const;
 
+export const PHONE_DIGIT_COUNTS: Record<string, number> = {
+  "+966": 9,
+  "+971": 9,
+  "+965": 8,
+  "+974": 8,
+  "+973": 8,
+  "+968": 8,
+  "+20": 10,
+  "+962": 9,
+  "+961": 8,
+  "+964": 10,
+  "+967": 9,
+  "+218": 9,
+  "+216": 8,
+  "+213": 9,
+  "+212": 9,
+  "+249": 9,
+  "+970": 9,
+  "+963": 9,
+  "+1": 10,
+  "+44": 10,
+  "+49": 11,
+  "+33": 9,
+  "+91": 10,
+  "+92": 10,
+  "+90": 10,
+  "+65": 8,
+  "+60": 9,
+  "+61": 9,
+  "+81": 10,
+  "+86": 11,
+  "+27": 9,
+};
+
 // ---- مساعدات ----
 const text = (max = 120) => z.string().trim().min(1).max(max);
 const optionalText = (max = 120) =>
@@ -84,7 +118,14 @@ const optionalText = (max = 120) =>
 const phone = z
   .string()
   .trim()
-  .regex(/^\+?[0-9\s\-()]{8,20}$/, "invalid_phone");
+  .superRefine((value, ctx) => {
+    const match = value.match(/^(\+\d{1,3})\s(\d+)$/);
+    const expectedDigits = match ? PHONE_DIGIT_COUNTS[match[1]] : undefined;
+
+    if (!expectedDigits || !match || match[2].length !== expectedDigits) {
+      ctx.addIssue({ code: "custom", message: "invalid_phone" });
+    }
+  });
 
 const email = z.string().trim().toLowerCase().email().max(190);
 
@@ -112,7 +153,7 @@ export type VisitorInput = z.infer<typeof visitorSchema>;
 // ---- فورم الراعي ----
 export const sponsorSchema = z.object({
   company: text(150),
-  industry: text(120),
+  industry: z.enum(SECTORS),
   size: optionalText(40),
   country: text(80),
   contactName: text(100).min(2),
@@ -122,12 +163,7 @@ export const sponsorSchema = z.object({
   budget: z.enum(BUDGET_RANGES).optional(),
   goals: z.array(z.enum(SPONSOR_GOALS)).min(1).max(SPONSOR_GOALS.length),
   needsBooth: z.boolean().default(false),
-  notes: z
-    .string()
-    .trim()
-    .max(2000)
-    .optional()
-    .transform((v) => (v ? v : undefined)),
+  notes: text(2000),
   consent: z.literal(true, { message: "consent_required" }),
 });
 

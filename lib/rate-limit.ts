@@ -1,6 +1,4 @@
-// lib/rate-limit.ts
-// Rate limit بسيط في الذاكرة: مناسب لسيرفر Node واحد (زي الاستضافة).
-// بيتصفّر لو التطبيق اتعمله restart. لو عملت أكتر من instance استخدم Redis/Upstash.
+import { headers } from "next/headers";
 
 type Entry = { count: number; resetAt: number };
 const hits = new Map<string, Entry>();
@@ -33,11 +31,9 @@ setInterval(
   15 * 60 * 1000,
 ).unref?.();
 
-export function getIp(req: Request) {
-  const fwd = req.headers.get("x-forwarded-for");
-  return (
-    fwd?.split(",")[0] ??
-    req.headers.get("x-real-ip") ??
-    "unknown"
-  ).trim();
+export async function getIp() {
+  const requestHeaders = await headers();
+  const forwardedFor = requestHeaders.get("x-forwarded-for");
+  const firstAddress = forwardedFor?.split(",")[0]?.trim();
+  return firstAddress || "unknown";
 }

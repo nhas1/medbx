@@ -6,18 +6,24 @@ import { Label } from "@/components/ui/label";
 export function RegisterField({
   id,
   label,
+  required,
   children,
+  error,
 }: {
   id: string;
   label: string;
+  required?: boolean;
   children: ReactNode;
+  error?: string;
 }) {
   return (
     <div className="flex flex-col gap-2">
       <Label htmlFor={id} className="text-on-surface">
         {label}
+        {required && <span className="ms-1 text-error" aria-hidden>*</span>}
       </Label>
       {children}
+      {error && <p className="text-xs text-error">{error}</p>}
     </div>
   );
 }
