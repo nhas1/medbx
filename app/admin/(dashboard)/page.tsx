@@ -11,13 +11,15 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 
+export const dynamic = "force-dynamic";
+
 export default async function AdminOverviewPage() {
   const [visitorCount, sponsorCount] = await Promise.all([
     getVisitorCount(),
     getSponsorCount(),
   ]);
 
-  const stats = [
+  const stats = [ 
     {
       title: "Visitors",
       description: "Total registrations",
