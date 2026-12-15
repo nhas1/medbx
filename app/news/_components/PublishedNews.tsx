@@ -45,7 +45,7 @@ export default function PublishedNews({
 
   return (
     <main className="min-h-screen">
-      <section className="relative mb-10 flex h-[50vh] min-h-105 overflow-hidden bg-primary py-20 text-white shadow-clinical md:py-28">
+      <section className="relative flex h-[50vh] min-h-105 overflow-hidden bg-primary py-20 text-white shadow-clinical md:py-28">
         <div className="absolute inset-0 opacity-40">
           <Image
             src="/health.jpg"
@@ -66,7 +66,7 @@ export default function PublishedNews({
           </p>
         </div>
       </section>
-      <section className="bg-(--color-surface) px-6 py-8 md:px-12 md:py-12">
+      <section className="bg-(--color-surface) px-6 py-8 md:px-12">
         <div className="mx-auto max-w-350">
           <div className="mb-8 flex flex-wrap items-center gap-2.5 sm:gap-3">
             {Object.entries(typeLabels).map(([type, label]) => (

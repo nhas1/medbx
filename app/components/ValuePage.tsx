@@ -209,10 +209,10 @@ export default function ValuePage() {
         </div>
       </section>
 
-      {/* SECTION 3 — FORUM SERVICES & FACILITIES */}
+      {/* SECTION 4 — FORUM SERVICES & FACILITIES */}
       <section
         id="value-services"
-        className="relative py-20 md:py-24 overflow-hidden"
+        className="relative py-12 md:py-14 overflow-hidden"
         style={{
           background: "linear-gradient(360deg, #001026 50%, #00292f 100%)",
         }}
@@ -224,7 +224,7 @@ export default function ValuePage() {
             whileInView="visible"
             viewport={{ once: true, margin: "-60px" }}
             variants={fadeUp}
-            className="text-center mb-16 md:mb-20"
+            className="text-center mb-6 md:mb-10"
           >
             <h2 className="text-3xl md:text-5xl lg:text-[3.25rem] font-bold text-white tracking-tight leading-[1.15] max-w-3xl mx-auto">
               {t.value.servicesTitle}
@@ -247,7 +247,7 @@ export default function ValuePage() {
                   scale: 1.015,
                 }}
                 transition={{ duration: 0.3, ease: customEase }}
-                className="relative rounded-2xl min-h-40 sm:min-h-50 p-6 flex flex-col justify-between cursor-default group overflow-hidden"
+                className="relative rounded-2xl min-h-40 p-6 flex flex-col justify-between cursor-default group overflow-hidden"
                 style={{
                   background:
                     "linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%)",

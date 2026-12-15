@@ -2,23 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  BarChart3,
-  FileText,
-  Handshake,
-  LayoutDashboard,
-  Settings,
-  Users,
-} from "lucide-react";
+import { FileText, Handshake, LayoutDashboard, Users } from "lucide-react";
 import { useLanguage } from "@/app/context/LanguageContext";
 import {
   Sidebar,
   SidebarContent,
-  SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
   SidebarGroupLabel,
-  SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,

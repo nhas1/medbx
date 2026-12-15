@@ -111,7 +111,11 @@ export default function VisitorForm() {
   }
 
   return (
-    <section className="mx-auto max-w-4xl px-6">
+    <section
+      className="mx-auto max-w-4xl px-6"
+      lang={locale}
+      dir={locale === "ar" ? "rtl" : "ltr"}
+    >
       <div className="mb-10 max-w-2xl">
         <h1 className="text-4xl font-semibold tracking-tight text-primary md:text-5xl">
           {labels.title}
@@ -167,6 +171,9 @@ export default function VisitorForm() {
               value={form.country}
               onChange={(code) => update("country", code)}
               locale={locale}
+              placeholder={locale === "ar" ? "اختر الدولة" : "Select country"}
+              searchPlaceholder={locale === "ar" ? "ابحث..." : "Search..."}
+              emptyText={locale === "ar" ? "لا توجد نتائج" : "No results"}
               required
             />
           </RegisterField>
@@ -190,7 +197,9 @@ export default function VisitorForm() {
               }
             >
               <SelectTrigger id="role" className="h-12 w-full">
-                <SelectValue />
+                <SelectValue className={locale === "ar" ? "text-right" : "text-left"}>
+                  {labels.options[form.role]}
+                </SelectValue>
               </SelectTrigger>
               <SelectContent>
                 {VISITOR_ROLES.map((value) => (
@@ -231,7 +240,12 @@ export default function VisitorForm() {
               }
             >
               <SelectTrigger id="source" className="h-12 w-full">
-                <SelectValue placeholder={labels.select} />
+                <SelectValue
+                  className={locale === "ar" ? "text-right" : "text-left"}
+                  placeholder={labels.select}
+                >
+                  {form.source ? labels.options[form.source] : undefined}
+                </SelectValue>
               </SelectTrigger>
               <SelectContent>
                 {SOURCES.map((value) => (
@@ -289,7 +303,9 @@ export default function VisitorForm() {
         {message && <p className="text-sm text-secondary">{message}</p>}
         {error && <p className="text-sm text-error">{error}</p>}
 
-        <SubmitButton pending={pending}>{labels.submit}</SubmitButton>
+        <SubmitButton pending={pending} pendingText={labels.submitting}>
+          {labels.submit}
+        </SubmitButton>
         </form>
       )}
     </section>

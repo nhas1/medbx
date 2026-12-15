@@ -52,13 +52,15 @@ export function ChoiceCheckbox({
 export function SubmitButton({
   children,
   pending,
+  pendingText,
 }: {
   children: ReactNode;
   pending: boolean;
+  pendingText: string;
 }) {
   return (
     <Button type="submit" disabled={pending} size="lg" className="h-12 px-6">
-      {pending ? "Submitting..." : children}
+      {pending ? pendingText : children}
     </Button>
   );
 }

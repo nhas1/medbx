@@ -106,7 +106,7 @@ export function PhoneInput({
     DIAL_CODES.find((d) => d.dial === dialCode)?.flag ?? "🌍";
 
   return (
-    <InputGroup className="h-12">
+    <InputGroup className="h-12" dir={locale === "ar" ? "rtl" : "ltr"}>
       <InputGroupAddon align="inline-start" className="p-0">
         <Popover open={open} onOpenChange={setOpen}>
           <PopoverTrigger
@@ -160,7 +160,7 @@ export function PhoneInput({
             ? `أدخل ${digitCount} أرقام`
             : `${digitCount} digits`
         }
-        className="h-10"
+        className={`h-10 ${locale === "ar" ? "text-right" : "text-left"}`}
         pattern={`\\d{${digitCount}}`}
         title={
           locale === "ar"

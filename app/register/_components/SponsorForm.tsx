@@ -40,7 +40,7 @@ const initialForm: SponsorFormState = {
   goals: [],
   needsBooth: false,
   notes: "",
-  consent: true,
+  consent: false,
 };
 
 export default function SponsorForm() {
@@ -122,7 +122,11 @@ export default function SponsorForm() {
   }
 
   return (
-    <section className="mx-auto max-w-4xl px-6">
+    <section
+      className="mx-auto max-w-4xl px-6"
+      lang={locale}
+      dir={locale === "ar" ? "rtl" : "ltr"}
+    >
       <div className="mb-10 max-w-2xl">
         <h1 className="text-4xl font-semibold tracking-tight text-primary md:text-5xl">
           {labels.title}
@@ -156,7 +160,12 @@ export default function SponsorForm() {
                 }
               >
                 <SelectTrigger id="industry" className="h-12 w-full">
-                  <SelectValue placeholder={labels.select} />
+                  <SelectValue
+                    className={locale === "ar" ? "text-right" : "text-left"}
+                    placeholder={labels.select}
+                  >
+                    {form.industry ? labels.options[form.industry] : undefined}
+                  </SelectValue>
                 </SelectTrigger>
                 <SelectContent>
                   {SECTORS.map((value) => (
@@ -179,6 +188,9 @@ export default function SponsorForm() {
                 value={form.country}
                 onChange={(value) => update("country", value)}
                 locale={locale}
+                placeholder={locale === "ar" ? "اختر الدولة" : "Select country"}
+                searchPlaceholder={locale === "ar" ? "ابحث..." : "Search..."}
+                emptyText={locale === "ar" ? "لا توجد نتائج" : "No results"}
                 required
               />
             </RegisterField>
@@ -216,7 +228,9 @@ export default function SponsorForm() {
                 }
               >
                 <SelectTrigger id="tier" className="h-12 w-full">
-                  <SelectValue>{labels.options[form.tier]}</SelectValue>
+                  <SelectValue className={locale === "ar" ? "text-right" : "text-left"}>
+                    {labels.options[form.tier]}
+                  </SelectValue>
                 </SelectTrigger>
                 <SelectContent>
                   {SPONSOR_TIERS.map((value) => (
@@ -277,7 +291,9 @@ export default function SponsorForm() {
             />
           </div>
           {error && <p className="text-sm text-error">{error}</p>}
-          <SubmitButton pending={pending}>{labels.submit}</SubmitButton>
+          <SubmitButton pending={pending} pendingText={labels.submitting}>
+            {labels.submit}
+          </SubmitButton>
         </form>
       )}
     </section>

@@ -12,7 +12,7 @@ export default function Navbar() {
   const { t, toggleLocale } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [mobileValueOpen, setMobileValueOpen] = useState(false);
   const dropdownTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -25,28 +25,39 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handler);
   }, []);
 
-  const handleMouseEnter = () => {
+  const handleMouseEnter = (href: string) => {
     if (dropdownTimeoutRef.current) {
       clearTimeout(dropdownTimeoutRef.current);
     }
-    setDropdownOpen(true);
+    setActiveDropdown(href);
   };
 
   const handleMouseLeave = () => {
     dropdownTimeoutRef.current = setTimeout(() => {
-      setDropdownOpen(false);
+      setActiveDropdown(null);
     }, 180);
   };
 
   const navLinks = [
-    { label: t.nav.sectors, href: "#sectors" },
     {
-      label: t.nav.value,
-      href: "/value",
+      label: t.nav.discoverForum,
+      href: "#about",
       hasDropdown: true,
       dropdownItems: [
-        { label: t.nav.whyAttend, href: "/value" },
-        { label: t.nav.sponsorshipPlans, href: "/sponsors" },
+        { label: t.nav.aboutForum, href: "#about" },
+        { label: t.nav.sectors, href: "#sectors" },
+        { label: t.nav.dateLocation, href: "#schedule" },
+      ],
+    },
+    { label: t.nav.program, href: "#sectors" },
+    {
+      label: t.nav.participate,
+      href: "#participation",
+      hasDropdown: true,
+      dropdownItems: [
+        { label: t.nav.visitors, href: "/value#value-visitors" },
+        { label: t.nav.exhibitors, href: "/value#value-exhibitors" },
+        { label: t.nav.sponsors, href: "/value#value-companies" },
       ],
     },
     { label: t.nav.news, href: "/news" },
@@ -59,7 +70,7 @@ export default function Navbar() {
   ) => {
     e.preventDefault();
     setMenuOpen(false);
-    setDropdownOpen(false);
+    setActiveDropdown(null);
 
     if (href === "/" || href === "#") {
       if (pathname === "/") {
@@ -70,11 +81,33 @@ export default function Navbar() {
       return;
     }
 
-    if (href === "/sponsors" || href === "/news" || href === "/value") {
+    if (
+      href === "/sponsors" ||
+      href === "/news" ||
+      href === "/value" ||
+      href === "/register/visitor" ||
+      href === "/register/sponsor"
+    ) {
       if (pathname === href) {
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
         router.push(href);
+      }
+      return;
+    }
+
+    if (href.includes("#")) {
+      const [route, hash] = href.split("#");
+      if (route && route !== "/") {
+        if (pathname === route) {
+          document.querySelector(`#${hash}`)?.scrollIntoView({ behavior: "smooth" });
+        } else {
+          router.push(href);
+        }
+      } else if (pathname === "/") {
+        document.querySelector(`#${hash}`)?.scrollIntoView({ behavior: "smooth" });
+      } else {
+        router.push(`/#${hash}`);
       }
       return;
     }
@@ -123,17 +156,12 @@ export default function Navbar() {
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
             {navLinks.map((link) => {
-              const isActive =
-                link.href === pathname ||
-                (link.hasDropdown &&
-                  (pathname === "/value" || pathname === "/sponsors"));
-
               if (link.hasDropdown) {
                 return (
                   <div
                     key={link.href}
                     className="relative py-2"
-                    onMouseEnter={handleMouseEnter}
+                    onMouseEnter={() => handleMouseEnter(link.href)}
                     onMouseLeave={handleMouseLeave}
                   >
                     <a
@@ -143,16 +171,14 @@ export default function Navbar() {
                         "relative pb-0.5 transition-opacity duration-200 hover:opacity-70 flex items-center gap-1.5 cursor-pointer",
                         "after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-current",
                         "after:transition-all after:duration-300 hover:after:w-full",
-                        isActive
-                          ? "text-[var(--color-secondary)] font-semibold after:w-full"
-                          : scrolled || pathname !== "/"
-                            ? "text-[var(--color-on-surface-variant)]"
-                            : "text-white",
+                        scrolled || pathname !== "/"
+                          ? "text-[var(--color-on-surface-variant)]"
+                          : "text-white",
                       ].join(" ")}
                     >
                       <span>{link.label}</span>
                       <HiChevronDown
-                        className={`text-xs transition-transform duration-200 ${dropdownOpen
+                        className={`text-xs transition-transform duration-200 ${activeDropdown === link.href
                           ? "rotate-180 text-[var(--color-secondary)]"
                           : "opacity-80"
                           }`}
@@ -160,7 +186,7 @@ export default function Navbar() {
                     </a>
 
                     <AnimatePresence>
-                      {dropdownOpen && (
+                      {activeDropdown === link.href && (
                         <m.div
                           initial={{ opacity: 0, y: 12, scale: 0.96 }}
                           animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -194,11 +220,9 @@ export default function Navbar() {
                     "relative pb-0.5 transition-opacity duration-200 hover:opacity-70",
                     "after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-current",
                     "after:transition-all after:duration-300 hover:after:w-full",
-                    isActive
-                      ? "text-[var(--color-secondary)] font-semibold after:w-full"
-                      : scrolled || pathname !== "/"
-                        ? "text-[var(--color-on-surface-variant)]"
-                        : "text-white",
+                    scrolled || pathname !== "/"
+                      ? "text-[var(--color-on-surface-variant)]"
+                      : "text-white",
                   ].join(" ")}
                 >
                   {link.label}

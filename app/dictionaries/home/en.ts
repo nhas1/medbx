@@ -1,11 +1,19 @@
 export const en = {
   nav: {
     logoAlt: "MedBX Logo",
+    discoverForum: "Discover the Forum",
+    program: "Program",
+    participate: "Participate",
+    aboutForum: "About MedBX",
+    dateLocation: "Date & Location",
+    visitors: "Visitors",
+    exhibitors: "Exhibitors",
+    sponsors: "Sponsors",
     sectors: "Sectors",
     value: "Attendees",
     whyAttend: "Why Attend?",
     sponsorshipPlans: "Sponsorship Plans",
-    news: "News & Announcements",
+    news: "News",
     contact: "Contact",
     langToggle: "العربية",
     register: "Register",
@@ -18,7 +26,7 @@ export const en = {
     headlineEnd: "& clinical employment",
     description:
       "The premier Saudi national platform bridging clinical employment, medical research, and health tech innovations. Connecting leading entities with top-tier talent.",
-    locationBadge: "Riyadh | 24 August 2027 | RICEC",
+    locationBadge: "Riyadh | 7-9 September 2027 | RICEC",
     registerVisitor: "Register as Visitor",
     participateSponsor: "Participate as Sponsor",
     stats: [
@@ -26,14 +34,15 @@ export const en = {
       { label: "Exhibition Space", value: "170000", suffix: "sqm" },
       { label: "Exhibitors", value: "600", suffix: "+" },
       { label: "Speakers", value: "50", suffix: "+" },
-    ]
+    ],
   },
   partners: {
     title: "Strategic Partners & Participating Entities",
   },
   about: {
-    headline: "Built for the ones driving Saudi Arabia's healthcare transformation.",
-    tags: ["Innovation", "Clinical Employment", "Medical Research", "Saudi Vision 2030"],
+    headline:
+      "Built for the ones driving Saudi Arabia's healthcare transformation.",
+    tags: ["Innovation", "Medical Research", "Saudi Vision 2030"],
     description:
       "MedBX is the premier platform designed to catalyze the transformation of Saudi Arabia's healthcare sector. By bridging the gap between clinical employment, medical research, and health tech innovations, we connect visionary entities with top-tier talent.",
     visionTitle: "Our Vision",
@@ -113,7 +122,8 @@ export const en = {
   },
   schedule: {
     title: "Event Schedule",
-    subtitle: "Three days of intensive networking, learning, and collaboration.",
+    subtitle:
+      "Three days of intensive networking, learning, and collaboration.",
     day1: "Day 1",
     day2: "Day 2",
     day3: "Day 3",
@@ -194,7 +204,8 @@ export const en = {
     emailSupport: "Email Support",
     headquarters: "Headquarters",
     locationValue: "Riyadh, Saudi Arabia",
-    brandDesc: "Bridging clinical employment and health tech innovations across Saudi Arabia.",
+    brandDesc:
+      "A forum for healthcare innovation and medical research",
     quickLinksTitle: "Quick Links",
     contactUs: "Contact Us",
     privacyPolicy: "Privacy Policy",
@@ -202,12 +213,14 @@ export const en = {
     termsOfService: "Terms of Service",
     faqLink: "FAQ",
     followUsTitle: "Follow Us",
-    copyright: "© 2024 MedBX. All Rights Reserved. Organizers: Nhas Holding, RIEP.",
+    copyright:
+      "© 2024 MedBX. All Rights Reserved. Organizers: Nhas Holding, RIEP.",
     poweredBy: "Powered by Clinical Innovation Design System",
   },
   participation: {
     title: "Exhibition Participation",
-    subtitle: "Choose your track and explore strategic participation opportunities at MedBX Forum 2027.",
+    subtitle:
+      "Choose your track and explore strategic participation opportunities at MedBX Forum 2027.",
     learnMore: "Explore Track",
     cards: [
       {
@@ -217,7 +230,7 @@ export const en = {
         desc: "Book exhibition booths to showcase biomedical devices and healthcare technologies to 20,000+ professionals.",
         href: "/value",
         bgColor: "bg-[#0c2a27]",
-        stripeColor: "bg-emerald-400/20"
+        stripeColor: "bg-emerald-400/20",
       },
       {
         id: "sponsors",
@@ -226,7 +239,7 @@ export const en = {
         desc: "Strategic and Diamond sponsorship packages featuring prominent media campaigns targeting 10M+ views.",
         href: "/sponsors",
         bgColor: "bg-[#092932]",
-        stripeColor: "bg-teal-400/20"
+        stripeColor: "bg-teal-400/20",
       },
       {
         id: "partners",
@@ -235,7 +248,7 @@ export const en = {
         desc: "Build strategic partnerships and sign MOUs between clinical, research, and institutional leaders.",
         href: "/value",
         bgColor: "bg-[#182338]",
-        stripeColor: "bg-cyan-400/20"
+        stripeColor: "bg-cyan-400/20",
       },
       {
         id: "visitors",
@@ -244,9 +257,9 @@ export const en = {
         desc: "Attend expert panels, interactive workshops, and explore medical employment & health tech innovations.",
         href: "/value",
         bgColor: "bg-[#00292f]",
-        stripeColor: "bg-teal-300/20"
-      }
-    ]
+        stripeColor: "bg-teal-300/20",
+      },
+    ],
   },
   mediaPartners: {
     title: "Media Partners & Broadcasting Channels",
@@ -263,7 +276,7 @@ export const en = {
       { name: "Media Partner 10", image: "/media (10).png" },
       { name: "Media Partner 11", image: "/media (11).png" },
       { name: "Media Partner 12", image: "/media (12).png" },
-    ]
+    ],
   },
 };
 
