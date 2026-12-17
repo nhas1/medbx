@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { LazyMotion, domAnimation, m, AnimatePresence } from "framer-motion";
 import { HiLanguage, HiBars3, HiXMark, HiChevronDown } from "react-icons/hi2";
@@ -10,7 +10,6 @@ import { useLanguage } from "../context/LanguageContext";
 
 export default function Navbar() {
   const { t, toggleLocale } = useLanguage();
-  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [mobileValueOpen, setMobileValueOpen] = useState(false);
@@ -18,12 +17,6 @@ export default function Navbar() {
 
   const pathname = usePathname();
   const router = useRouter();
-
-  useEffect(() => {
-    const handler = () => setScrolled(window.scrollY > 60);
-    window.addEventListener("scroll", handler, { passive: true });
-    return () => window.removeEventListener("scroll", handler);
-  }, []);
 
   const handleMouseEnter = (href: string) => {
     if (dropdownTimeoutRef.current) {
@@ -128,10 +121,7 @@ export default function Navbar() {
     <LazyMotion features={domAnimation} strict>
       <header
         className={[
-          "fixed top-0 left-0 right-0 z-50 transition-colors duration-300",
-          scrolled || pathname !== "/"
-            ? "bg-[var(--color-surface)]/95 backdrop-blur-md shadow-clinical border-b border-[var(--color-outline-variant)]/30"
-            : "bg-transparent",
+          "fixed top-0 left-0 right-0 z-50 bg-white shadow-clinical border-b border-[var(--color-outline-variant)]/30",
         ].join(" ")}
       >
         <div className="max-w-[1440px] mx-auto px-8 md:px-10 h-20 flex items-center justify-between">
@@ -148,8 +138,8 @@ export default function Navbar() {
               alt="Logo"
               width={120}
               height={47}
-              className="object-contain w-[120px] h-auto"
-              sizes="120px"
+              className="object-contain w-[144px] h-auto"
+              sizes="144px"
             />
           </Link>
 
@@ -168,12 +158,9 @@ export default function Navbar() {
                       href={link.href}
                       onClick={(e) => handleNavClick(e, link.href)}
                       className={[
-                        "relative pb-0.5 transition-opacity duration-200 hover:opacity-70 flex items-center gap-1.5 cursor-pointer",
+                        "relative pb-0.5 text-[var(--color-primary)] transition-colors duration-200 hover:text-[var(--color-secondary)] flex items-center gap-1.5 cursor-pointer",
                         "after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-current",
                         "after:transition-all after:duration-300 hover:after:w-full",
-                        scrolled || pathname !== "/"
-                          ? "text-[var(--color-on-surface-variant)]"
-                          : "text-white",
                       ].join(" ")}
                     >
                       <span>{link.label}</span>
@@ -192,14 +179,14 @@ export default function Navbar() {
                           animate={{ opacity: 1, y: 0, scale: 1 }}
                           exit={{ opacity: 0, y: 8, scale: 0.96 }}
                           transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-                          className="absolute top-full left-1/2 -translate-x-1/2 mt-2 min-w-[210px] rounded-2xl bg-[#001026]/70 backdrop-blur-2xl border border-white/20 shadow-[0_12px_40px_rgba(0,0,0,0.4)] p-1.5 z-50 overflow-hidden text-center"
+                          className="absolute top-full left-1/2 -translate-x-1/2 mt-2 min-w-[210px] rounded-2xl bg-white border border-[var(--color-outline-variant)]/50 shadow-clinical-lg p-1.5 z-50 overflow-hidden text-center"
                         >
                           {link.dropdownItems?.map((item) => (
                             <a
                               key={item.href}
                               href={item.href}
                               onClick={(e) => handleNavClick(e, item.href)}
-                              className="block px-4 py-2.5 text-xs md:text-sm font-medium text-white/90 hover:text-white hover:bg-white/15 rounded-xl transition-all duration-200 whitespace-nowrap"
+                              className="block px-4 py-2.5 text-xs md:text-sm font-medium text-[var(--color-primary)] hover:text-[var(--color-secondary)] hover:bg-[var(--color-secondary)]/5 rounded-xl transition-all duration-200 whitespace-nowrap"
                             >
                               {item.label}
                             </a>
@@ -217,12 +204,9 @@ export default function Navbar() {
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
                   className={[
-                    "relative pb-0.5 transition-opacity duration-200 hover:opacity-70",
+                    "relative pb-0.5 text-[var(--color-primary)] transition-colors duration-200 hover:text-[var(--color-secondary)]",
                     "after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-current",
                     "after:transition-all after:duration-300 hover:after:w-full",
-                    scrolled || pathname !== "/"
-                      ? "text-[var(--color-on-surface-variant)]"
-                      : "text-white",
                   ].join(" ")}
                 >
                   {link.label}
@@ -237,11 +221,11 @@ export default function Navbar() {
               onClick={toggleLocale}
               id="nav-lang-toggle"
               className={[
-                "flex items-center gap-1.5 text-xs font-semibold border px-3.5 py-2 rounded-md transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.97] border-[var(--color-primary)]/50 text-[var(--color-primary)] hover:bg-[var(--color-primary)]/5",
+                "flex items-center gap-1 text-[11px] font-semibold border px-2.5 py-1.5 rounded-md transition-colors duration-200 cursor-pointer border-[var(--color-primary)]/20 text-[var(--color-primary)] hover:border-[var(--color-secondary)]/40 hover:text-[var(--color-secondary)] hover:bg-[var(--color-secondary)]/5",
               ].join(" ")}
               title="Switch Language"
             >
-              <HiLanguage className="text-base" />
+              <HiLanguage className="text-sm" />
               <span>{t.nav.langToggle}</span>
             </button>
 
@@ -249,7 +233,7 @@ export default function Navbar() {
             <button
               className={[
                 "md:hidden p-2 rounded-md transition-colors",
-                scrolled ? "text-[var(--color-primary)]" : "text-white",
+                "text-[var(--color-primary)]",
               ].join(" ")}
               onClick={() => setMenuOpen((o) => !o)}
               aria-label={t.nav.toggleMenu}
@@ -283,7 +267,7 @@ export default function Navbar() {
                       <button
                         type="button"
                         onClick={() => setMobileValueOpen((o) => !o)}
-                        className="w-full flex items-center justify-between py-2 text-[var(--color-on-surface-variant)] font-semibold text-base"
+                        className="w-full flex items-center justify-between py-2 text-[var(--color-primary)] font-semibold text-base transition-colors hover:text-[var(--color-secondary)]"
                       >
                         <span>{link.label}</span>
                         <HiChevronDown
@@ -324,7 +308,7 @@ export default function Navbar() {
                   <a
                     key={link.href}
                     href={link.href}
-                    className="text-[var(--color-on-surface-variant)] font-medium py-2 border-b border-[var(--color-outline-variant)]/20 last:border-0"
+                    className="text-[var(--color-primary)] font-medium py-2 border-b border-[var(--color-outline-variant)]/20 last:border-0 transition-colors hover:text-[var(--color-secondary)]"
                     onClick={(e) => handleNavClick(e, link.href)}
                   >
                     {link.label}

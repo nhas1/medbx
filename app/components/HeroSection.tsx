@@ -52,12 +52,11 @@ export default function HeroSection() {
           <div className="flex flex-col lg:flex-row justify-between items-end gap-16">
             {/* Main copy — visible in HTML immediately for fast FCP/LCP */}
             <div className="flex flex-col gap-6 max-w-2xl">
-              <h1 className="text-[clamp(2.5rem,5vw,3.75rem)] leading-[1.1] text-white font-bold tracking-tight">
+              <h1 className="text-[clamp(2.25rem,4.5vw,3.4rem)] leading-[1.1] text-white font-bold tracking-tight">
                 {t.hero.headlineStart}{" "}
-                <span className="text-gradient-teal">
+                <div className="text-gradient-teal">
                   {t.hero.headlineHighlight}
-                </span>{" "}
-                {t.hero.headlineEnd}
+                </div>
               </h1>
 
               <p className="text-white/80 text-lg leading-relaxed max-w-xl">

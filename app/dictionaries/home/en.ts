@@ -21,14 +21,14 @@ export const en = {
     toggleMenu: "Toggle menu",
   },
   hero: {
-    headlineStart: "Global leaders in",
-    headlineHighlight: "healthcare innovation",
-    headlineEnd: "& clinical employment",
+    headlineStart: "MedBX Forum",
+    headlineHighlight: "for Healthcare Innovation",
+    headlineEnd: "",
     description:
-      "The premier Saudi national platform bridging clinical employment, medical research, and health tech innovations. Connecting leading entities with top-tier talent.",
+      "The MedBX Forum brings together leading experts, innovators, and investors to explore the latest health technologies, exchange knowledge, and build partnerships that help shape the future of healthcare.",
     locationBadge: "Riyadh | 7-9 September 2027 | RICEC",
-    registerVisitor: "Register as Visitor",
-    participateSponsor: "Participate as Sponsor",
+    registerVisitor: "Register your attendance",
+    participateSponsor: "Sponsorship opportunities",
     stats: [
       { label: "Visitors", value: "80000", suffix: "+" },
       { label: "Exhibition Space", value: "170000", suffix: "sqm" },

@@ -23,15 +23,15 @@ export const ar: HomeDictionary = {
     toggleMenu: "تبديل القائمة",
   },
   hero: {
-    headlineStart: "رواد عالميون في",
-    headlineHighlight: "الابتكار الصحي",
-    headlineEnd: "والتوظيف الطبي",
+    headlineStart: "منتدى ميدبكس",
+    headlineHighlight: "للابتكار الصحي",
+    headlineEnd: "",
     description:
-      "على مدى ثلاثة أيام، استكشف أحدث الحلول الصحية، واحضر جلسات وورش عمل، والتقِ بخبراء الرعاية الصحية والتقنية الطبية",
+      "يجمع منتدى ميدبكس نخبة من الخبراء والمبتكرين والمستثمرين لاستكشاف أحدث التقنيات الصحية، وتبادل الخبرات، وبناء شراكات تسهم في تطوير مستقبل الرعاية الصحية.",
     locationBadge:
       "الرياض | 7-9 سبتمبر 2027 | مركز الرياض الدولي للمؤتمرات والمعارض",
-    registerVisitor: "سجل كزائر",
-    participateSponsor: "شارك كراعٍ",
+    registerVisitor: "سجّل حضورك",
+    participateSponsor: "فرص الرعاية",
     stats: [
       { label: "زائر ومشارك", value: "80000", suffix: "+" },
       { label: "مساحة المعرض", value: "170000", suffix: "م²" },
