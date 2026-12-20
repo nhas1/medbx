@@ -48,9 +48,9 @@ next-env.d.ts
 /generated
 
 # video files
-*.mp4
-*.mov
-*.avi
-*.mkv
-*.webm
-*.wmv
+# *.mp4
+# *.mov
+# *.avi
+# *.mkv
+# *.webm
+# *.wmv
