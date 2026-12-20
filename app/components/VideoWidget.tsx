@@ -104,10 +104,10 @@ export default function VideoWidget() {
     >
       <div
         className={[
-          "relative overflow-hidden rounded-[18px] border-2 border-primary bg-[#061a11]",
+          "relative overflow-hidden rounded-[8px] border border-primary bg-[#061a11]",
           "shadow-[0_0px_14px_#006971]",
           isExpanded
-            ? "flex h-160 max-h-[calc(100dvh-120px)] w-[min(350px,calc(100vw-32px))] flex-col shadow-[0_16px_44px_rgba(4,28,16,0.5)]"
+            ? "flex h-140 max-h-[calc(100dvh-120px)] w-[min(400px,calc(100vw-32px))] flex-col shadow-[0_16px_44px_rgba(4,28,16,0.5)]"
             : "h-60 w-44 bg-[#09291b]",
         ].join(" ")}
       >
@@ -124,14 +124,14 @@ export default function VideoWidget() {
           onPause={() => setIsPlaying(false)}
           aria-hidden={!isExpanded}
         />
-        <div
+        {/* <div
           className={[
             "absolute inset-0",
             isExpanded
               ? "bg-linear-to-b from-[#061a11]/75 via-transparent to-[#061a11]"
               : "bg-linear-to-b from-[#061a11]/65 via-transparent to-[#061a11]/85",
           ].join(" ")}
-        />
+        /> */}
 
         {!isExpanded ? (
           <>
@@ -164,7 +164,7 @@ export default function VideoWidget() {
               type="button"
               onClick={togglePlayback}
               aria-label={isPlaying ? labels.pause : labels.play}
-              className="absolute inset-0 z-[1] flex items-center justify-center text-white focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-white"
+              className="absolute inset-0 z-1 flex items-center justify-center text-white focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-white"
             >
               {!isPlaying && (
                 <span className="flex h-14 w-14 items-center justify-center rounded-full bg-black/55 backdrop-blur-sm">
@@ -201,7 +201,7 @@ export default function VideoWidget() {
             </div>
 
             <nav
-              className="relative z-10 mt-auto flex flex-col gap-2 bg-gradient-to-t from-[#061a11] via-[#061a11]/95 to-transparent p-3 pt-10"
+              className="relative z-10 mt-auto flex flex-col gap-2 bg-linear-to-t from-[#061a11] via-[#061a11]/95 to-transparent p-3 pt-10"
               aria-label={isArabic ? "روابط ميدبكس" : "MedBX links"}
             >
               {[
