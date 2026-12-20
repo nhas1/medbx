@@ -10,6 +10,7 @@ export default function FaqSection() {
 
   return (
     <section
+      id="faq"
       className="py-24 max-w-5xl mx-auto px-8 md:px-10"
       aria-label="Frequently Asked Questions"
     >

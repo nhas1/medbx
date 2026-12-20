@@ -1,5 +1,6 @@
 import dynamic from "next/dynamic";
 import HeroSection from "./components/HeroSection";
+import VideoWidget from "./components/VideoWidget";
 
 // Keep Above-The-Fold (Navbar + HeroSection) static & instant for minimum FCP & LCP.
 // Code-split Below-The-Fold components via Next.js dynamic imports so their JS chunks don't block initial paint.
@@ -21,7 +22,6 @@ export default function Home() {
           aria-hidden="true"
         />
 
-        {/* Below-The-Fold Lazy Chunks */}
         <PartnersScroller />
         <AboutSection />
         <SectorsSection />
@@ -30,7 +30,7 @@ export default function Home() {
         <PartnersScroller isMedia />
         <FaqSection />
       </main>
+      <VideoWidget />
     </>
   );
 }
-

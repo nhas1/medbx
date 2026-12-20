@@ -46,3 +46,11 @@ next-env.d.ts
 .vercel
 
 /generated
+
+# video files
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.wmv
