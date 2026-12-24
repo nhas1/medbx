@@ -98,7 +98,7 @@ export default function VideoWidget() {
 
   return (
     <aside
-      className="fixed bottom-4 right-4 z-40 sm:bottom-6 sm:right-6"
+      className="fixed bottom-4 right-4 z-40  min-[1024px]:max-[1668px]:bottom-3 min-[1024px]:max-[1668px]:right-[50%]"
       dir={isArabic ? "rtl" : "ltr"}
       aria-label={labels.title}
     >
@@ -108,7 +108,7 @@ export default function VideoWidget() {
           "shadow-[0_0px_14px_#006971]",
           isExpanded
             ? "flex h-140 max-h-[calc(100dvh-120px)] w-[min(400px,calc(100vw-32px))] flex-col shadow-[0_16px_44px_rgba(4,28,16,0.5)]"
-            : "h-60 w-44 bg-[#09291b]",
+            : "h-60 w-44 bg-[#09291b] min-[1024px]:max-[1668px]:h-62 min-[1024px]:max-[1668px]:w-42",
         ].join(" ")}
       >
         <video

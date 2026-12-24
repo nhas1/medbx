@@ -1,6 +1,7 @@
 "use client";
 
 import { LazyMotion, domAnimation, m } from "framer-motion";
+import Link from "next/link";
 import { useLanguage } from "../context/LanguageContext";
 import PageHeader from "./PageHeader";
 
@@ -34,7 +35,7 @@ const cardPop = {
 };
 
 export default function ValuePage() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
 
   return (
     <LazyMotion features={domAnimation} strict>
@@ -47,7 +48,7 @@ export default function ValuePage() {
       {/* SECTION 1 — VALUE FOR VISITORS */}
       <section
         id="value-visitors"
-        className="relative py-10 md:py-15 bg-white border-t border-outline-variant/20 overflow-hidden"
+        className="relative pt-10 md:py-15 bg-white border-t border-outline-variant/20 overflow-hidden"
         aria-label={t.value.visitorsTitle}
       >
         <div className="max-w-350 mx-auto px-6 md:px-12 relative z-10">
@@ -89,6 +90,14 @@ export default function ValuePage() {
               </m.div>
             ))}
           </m.div>
+           <div className="mt-10 flex justify-center">
+            <Link
+              href="/register/sponsor?type=booth"
+              className="inline-flex min-h-12 items-center justify-center rounded-lg bg-(--color-primary) px-6 py-3 text-center font-semibold text-white transition-colors hover:bg-(--color-secondary) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-primary)"
+            >
+              {locale === "ar" ? "سجل حضورك" : "Register your attendance"}
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -157,6 +166,14 @@ export default function ValuePage() {
                 </m.div>
               </m.div>
             ))}
+          </div>
+          <div className="mt-10 flex justify-center">
+            <Link
+              href="/register/sponsor?type=booth"
+              className="inline-flex min-h-12 items-center justify-center rounded-lg bg-(--color-primary) px-6 py-3 text-center font-semibold text-white transition-colors hover:bg-(--color-secondary) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-primary)"
+            >
+              {locale === "ar" ? "استفسر عن جناح" : "Enquire about a booth"}
+            </Link>
           </div>
         </div>
       </section>

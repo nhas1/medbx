@@ -12,7 +12,7 @@ export default function ScheduleSection() {
     <LazyMotion features={domAnimation} strict>
       <section
         id="schedule"
-        className="py-24 max-w-[1280px] mx-auto px-8 md:px-10 overflow-hidden"
+        className="scroll-mt-24 py-24 max-w-[1280px] mx-auto px-8 md:px-10 overflow-hidden"
         aria-label="Event Schedule"
       >
         {/* Heading */}

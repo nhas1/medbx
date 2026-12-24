@@ -24,7 +24,8 @@ import {
   type VisitorInput,
 } from "@/lib/Validation";
 
-type VisitorFormState = Omit<VisitorInput, "consent"> & {
+type VisitorFormState = Omit<VisitorInput, "consent" | "role"> & {
+  role: VisitorInput["role"] | "";
   consent: boolean;
 };
 
@@ -34,7 +35,7 @@ const initialForm: VisitorFormState = {
   phone: "",
   country: "",
   city: undefined,
-  role: "other",
+  role: "",
   specialty: undefined,
   jobTitle: undefined,
   sectors: [],
@@ -42,7 +43,7 @@ const initialForm: VisitorFormState = {
   days: [],
   source: undefined,
   marketingOptIn: false,
-  consent: true,
+  consent: false,
 };
 
 export default function VisitorForm() {
@@ -76,6 +77,14 @@ export default function VisitorForm() {
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const role = form.role;
+    if (!role) {
+      const roleRequired =
+        locale === "ar" ? "يرجى اختيار دورك." : "Please choose your role.";
+      setFieldErrors({ role: [roleRequired] });
+      setError(roleRequired);
+      return;
+    }
     if (!form.consent) {
       setError(labels.consentError);
       return;
@@ -84,7 +93,7 @@ export default function VisitorForm() {
     setMessage("");
     setError("");
     setFieldErrors({});
-    const result = await registerVisitor({ ...form, consent: true });
+    const result = await registerVisitor({ ...form, role, consent: true });
     if (!result.success) {
       if (result.error === "rate_limit_exceeded") {
       setError(
@@ -192,13 +201,18 @@ export default function VisitorForm() {
           <RegisterField id="role" label={labels.role} required error={fieldErrors.role?.[0]}>
             <Select
               value={form.role}
-              onValueChange={(value) =>
-                update("role", value as VisitorInput["role"])
-              }
+              onValueChange={(value) => {
+                update("role", value as VisitorInput["role"]);
+                setFieldErrors((current) => ({ ...current, role: undefined }));
+                setError("");
+              }}
             >
               <SelectTrigger id="role" className="h-12 w-full">
-                <SelectValue className={locale === "ar" ? "text-right" : "text-left"}>
-                  {labels.options[form.role]}
+                <SelectValue
+                  className={locale === "ar" ? "text-right" : "text-left"}
+                  placeholder={locale === "ar" ? "اختر دورك" : "Choose your role"}
+                >
+                  {form.role ? labels.options[form.role] : undefined}
                 </SelectValue>
               </SelectTrigger>
               <SelectContent>

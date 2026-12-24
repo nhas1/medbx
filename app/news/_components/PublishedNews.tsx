@@ -38,6 +38,20 @@ export default function PublishedNews({
     announcement: t.news.categories.announcements,
     registration: t.news.categories.registrationUpdates,
   };
+  const emptyMessages: Record<NewsType, string> =
+    locale === "ar"
+      ? {
+          all: "لا توجد أخبار منشورة حاليًا.",
+          news: "لا توجد أخبار للمنتدى منشورة حاليًا.",
+          announcement: "لا توجد إعلانات منشورة حاليًا.",
+          registration: "لا توجد تحديثات تسجيل منشورة حاليًا.",
+        }
+      : {
+          all: "No published news yet.",
+          news: "No forum news published yet.",
+          announcement: "No announcements published yet.",
+          registration: "No registration updates published yet.",
+        };
   const filteredItems =
     activeType === "all"
       ? items
@@ -117,11 +131,12 @@ export default function PublishedNews({
             })}
           </div>
           {filteredItems.length === 0 && (
-            <p className="mt-10 text-muted-foreground">
-              {locale === "ar"
-                ? "لا توجد أخبار منشورة حالياً."
-                : "No published news yet."}
-            </p>
+            <div className="mt-10 flex flex-col items-center gap-4 rounded-2xl border border-gray-200 bg-white px-6 py-10 text-center">
+              <p className="text-muted-foreground">{emptyMessages[activeType]}</p>
+              <Link href="/news" className="inline-flex min-h-10 items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-secondary">
+                {locale === "ar" ? "\u0639\u0631\u0636 \u0643\u0644 \u0627\u0644\u0623\u062e\u0628\u0627\u0631" : "View all news"}
+              </Link>
+            </div>
           )}
         </div>
       </section>

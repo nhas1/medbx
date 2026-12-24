@@ -42,7 +42,7 @@ export default function Navbar() {
         { label: t.nav.dateLocation, href: "#schedule" },
       ],
     },
-    { label: t.nav.program, href: "#sectors" },
+    { label: t.nav.program, href: "#schedule" },
     {
       label: t.nav.participate,
       href: "#participation",
@@ -50,7 +50,7 @@ export default function Navbar() {
       dropdownItems: [
         { label: t.nav.visitors, href: "/value#value-visitors" },
         { label: t.nav.exhibitors, href: "/value#value-exhibitors" },
-        { label: t.nav.sponsors, href: "/value#value-companies" },
+        { label: t.nav.sponsors, href: "/register/sponsor" },
       ],
     },
     { label: t.nav.news, href: "/news" },

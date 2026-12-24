@@ -237,7 +237,7 @@ export const en = {
         title: "Sponsors",
         subtitle: "Sponsorship Packages",
         desc: "Strategic and Diamond sponsorship packages featuring prominent media campaigns targeting 10M+ views.",
-        href: "/sponsors",
+        href: "/register/sponsor",
         bgColor: "bg-[#092932]",
         stripeColor: "bg-teal-400/20",
       },

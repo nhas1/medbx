@@ -238,7 +238,7 @@ export const ar: HomeDictionary = {
         title: "الرعاة",
         subtitle: "باقات الرعاية",
         desc: "باقات رعاية استراتيجية وماسية تضمن لك إبراز الشعار وتغطية إعلامية تتجاوز 10 ملايين مشاهدة.",
-        href: "/",
+        href: "/register/sponsor",
         bgColor: "bg-[#092932]",
         stripeColor: "bg-teal-400/20",
       },

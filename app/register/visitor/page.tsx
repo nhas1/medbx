@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 
 export default function VisitorRegistrationPage() {
   return (
-    <main className="min-h-screen bg-surface py-16 md:py-24">
+    <main className="min-h-screen bg-surface py-24">
       <VisitorForm />
     </main>
   );

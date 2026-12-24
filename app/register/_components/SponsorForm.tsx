@@ -43,7 +43,11 @@ const initialForm: SponsorFormState = {
   consent: false,
 };
 
-export default function SponsorForm() {
+export default function SponsorForm({
+  requestType = "sponsorship",
+}: {
+  requestType?: "sponsorship" | "booth";
+}) {
   const { t, locale } = useLanguage();
   const labels = t.register.sponsor;
   const [form, setForm] = useState<SponsorFormState>(initialForm);
@@ -129,7 +133,11 @@ export default function SponsorForm() {
     >
       <div className="mb-10 max-w-2xl">
         <h1 className="text-4xl font-semibold tracking-tight text-primary md:text-5xl">
-          {labels.title}
+          {requestType === "booth"
+            ? locale === "ar"
+              ? "طلب جناح"
+              : "Exhibition Booth Request"
+            : labels.title}
         </h1>
         <p className="mt-6 text-on-surface-variant">{labels.intro}</p>
       </div>
@@ -266,10 +274,10 @@ export default function SponsorForm() {
               </p>
             )}
           </fieldset>
-          <RegisterField id="notes" label={labels.notes} required error={fieldErrors.notes?.[0]}>
+          <RegisterField id="notes" label={labels.notes}  error={fieldErrors.notes?.[0]}>
             <Textarea
               id="notes"
-              required
+              // required
               placeholder={labels.notesPlaceholder}
               rows={5}
               value={form.notes}
@@ -292,7 +300,11 @@ export default function SponsorForm() {
           </div>
           {error && <p className="text-sm text-error">{error}</p>}
           <SubmitButton pending={pending} pendingText={labels.submitting}>
-            {labels.submit}
+            {requestType === "booth"
+              ? locale === "ar"
+                ? "إرسال طلب جناح"
+                : "Submit Booth Request"
+              : labels.submit}
           </SubmitButton>
         </form>
       )}
