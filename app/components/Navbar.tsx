@@ -181,7 +181,7 @@ export default function Navbar() {
                           animate={{ opacity: 1, y: 0, scale: 1 }}
                           exit={{ opacity: 0, y: 6, scale: 0.96 }}
                           transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-                          className="absolute top-full left-1/2 -translate-x-1/2 mt-2.5 min-w-[200px] rounded-xl bg-white border border-[var(--color-outline-variant)]/40 shadow-clinical-lg p-1.5 z-50 overflow-hidden text-center"
+                          className="absolute top-full left-1/2 -translate-x-1/2 mt-2.5 min-w-[200px] rounded-md bg-white border border-[var(--color-outline-variant)]/40 shadow-clinical-lg p-1.5 z-50 overflow-hidden text-center"
                         >
                           {link.dropdownItems?.map((item) => (
                             <a

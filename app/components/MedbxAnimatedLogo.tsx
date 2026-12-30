@@ -73,7 +73,7 @@ export default function MedbxAnimatedLogo({
         {/* E (stylized clean horizontal bars matching brand mark) */}
         <g
           className="medbx-letter-reveal"
-          style={{ animationDelay: "70ms" }}
+          style={{ animationDelay: "40ms" }}
         >
           <rect x="112" y="20" width="46" height="9" rx="1" fill="#FFFFFF" />
           <rect x="112" y="46.5" width="38" height="9" rx="1" fill="#FFFFFF" />
@@ -86,7 +86,7 @@ export default function MedbxAnimatedLogo({
           d="M184 20H210C230 20 242 32.5 242 51C242 69.5 230 82 210 82H184V20ZM194 29V73H209C223 73 231.5 64.5 231.5 51C231.5 37.5 223 29 209 29H194Z"
           fill="#FFFFFF"
           className="medbx-letter-reveal"
-          style={{ animationDelay: "140ms" }}
+          style={{ animationDelay: "80ms" }}
         />
 
         {/* B (cyan/teal brand accent) */}
@@ -94,13 +94,13 @@ export default function MedbxAnimatedLogo({
           d="M266 20H293C307.5 20 315.5 27 315.5 36.8C315.5 43.2 311.8 47.6 305.8 49.4C313.2 51.3 317.8 56.5 317.8 64C317.8 74.8 309 82 294 82H266V20ZM276 28.5V46H292C300.5 46 305.2 42.8 305.2 37.2C305.2 31.5 300.5 28.5 292 28.5H276ZM276 54V73.5H293.5C302.5 73.5 307.5 70.1 307.5 63.7C307.5 57.3 302.5 54 293.5 54H276Z"
           fill="url(#medbx-cyan-grad)"
           className="medbx-letter-reveal"
-          style={{ animationDelay: "210ms" }}
+          style={{ animationDelay: "120ms" }}
         />
 
         {/* Stylized human-figure X */}
         <g
           className="medbx-letter-reveal"
-          style={{ animationDelay: "280ms" }}
+          style={{ animationDelay: "160ms" }}
         >
           {/* Floating head */}
           <circle cx="366" cy="21" r="10.5" fill="url(#medbx-cyan-grad)" />
@@ -123,7 +123,7 @@ export default function MedbxAnimatedLogo({
           strokeLinejoin="round"
           filter="url(#medbx-glow)"
           className="medbx-ecg-draw"
-          style={{ animationDelay: "360ms" }}
+          style={{ animationDelay: "160ms" }}
         />
 
         {/* FORUM text */}
@@ -150,7 +150,7 @@ export default function MedbxAnimatedLogo({
           strokeLinejoin="round"
           filter="url(#medbx-glow)"
           className="medbx-ecg-draw"
-          style={{ animationDelay: "360ms" }}
+          style={{ animationDelay: "160ms" }}
         />
       </g>
     </svg>

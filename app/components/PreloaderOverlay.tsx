@@ -4,11 +4,13 @@ import { useEffect, useState } from "react";
 import { LazyMotion, domAnimation, m, useReducedMotion } from "framer-motion";
 import MedbxAnimatedLogo from "./MedbxAnimatedLogo";
 
-const MIN_DURATION_MS = 1100;
-const MAX_DURATION_MS = 2000;
-const MORPH_DURATION_MS = 620;
-const FADE_DURATION_MS = 240;
-const REDUCED_FADE_MS = 250;
+// ─── Preloader Timing (all values in ms) ──────────────────────
+// Total visible time ≈ MAX_HOLD_MS + MORPH_DURATION_MS + FADE_DURATION_MS
+const MIN_HOLD_MS = 500;       // Minimum time before morph starts
+const MAX_HOLD_MS = 600;       // Hard cap waiting for fonts/video before morph starts
+const MORPH_DURATION_MS = 380; // Shrink-to-VideoWidget transition duration
+const FADE_DURATION_MS = 140;  // Cross-fade into live VideoWidget
+const REDUCED_FADE_MS = 200;   // Simple fade when reduced motion is enabled
 
 const MORPH_EASE = [0.77, 0, 0.175, 1] as const;
 
@@ -131,7 +133,7 @@ export default function PreloaderOverlay() {
     const scheduleFinish = () => {
       if (startedExit) return;
       const elapsed = performance.now() - startTime;
-      const remaining = Math.max(0, MIN_DURATION_MS - elapsed);
+      const remaining = Math.max(0, MIN_HOLD_MS - elapsed);
       minTimer = window.setTimeout(beginExit, remaining);
     };
 
@@ -153,8 +155,8 @@ export default function PreloaderOverlay() {
 
     Promise.all([fontsReady, videoReady]).then(scheduleFinish);
 
-    // Hard cap at 2 seconds on every reload
-    maxTimer = window.setTimeout(beginExit, MAX_DURATION_MS);
+    // Hard cap so slow video buffering never delays the exit
+    maxTimer = window.setTimeout(beginExit, MAX_HOLD_MS);
 
     return () => {
       if (minTimer !== undefined) window.clearTimeout(minTimer);
