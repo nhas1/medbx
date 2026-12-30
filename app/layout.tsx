@@ -4,6 +4,7 @@ import { LanguageProvider } from "./context/LanguageContext";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import PreloaderOverlay from "./components/PreloaderOverlay";
 import { cn } from "@/lib/utils";
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
@@ -39,6 +40,7 @@ export default function RootLayout({
     >
       <body className="antialiased" suppressHydrationWarning>
         <LanguageProvider>
+          <PreloaderOverlay />
           <Navbar />
           {children}
           <Footer />

@@ -103,6 +103,7 @@ export default function VideoWidget() {
       aria-label={labels.title}
     >
       <div
+        data-preloader-target="video-widget"
         className={[
           "relative overflow-hidden rounded-[8px] border border-primary bg-[#061a11]",
           "shadow-[0_0px_14px_#006971]",

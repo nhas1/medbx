@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { LazyMotion, domAnimation, m, AnimatePresence } from "framer-motion";
+import { LazyMotion, domAnimation, m, AnimatePresence, useReducedMotion } from "framer-motion";
 import { HiLanguage, HiBars3, HiXMark, HiChevronDown } from "react-icons/hi2";
 import { useLanguage } from "../context/LanguageContext";
 
@@ -121,29 +121,34 @@ export default function Navbar() {
     <LazyMotion features={domAnimation} strict>
       <header
         className={[
-          "relative z-50 bg-white shadow-clinical border-b border-[var(--color-outline-variant)]/30",
+          "fixed top-4 md:top-5 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] md:w-fit md:min-w-[720px] lg:min-w-[820px] max-w-[calc(100%-2rem)]",
         ].join(" ")}
       >
-        <div className="max-w-[1440px] mx-auto px-8 md:px-10 h-16 flex items-center justify-between">
+        <m.div
+          initial={{ opacity: 0, y: -15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ type: "spring", stiffness: 100, ease: "easeInOut", duration: .5, }}
+          className="bg-white rounded-lg shadow-[0_6px_28px_rgba(0,16,38,0.14)] border border-white/60 px-4 md:px-6 h-14 md:h-[60px] flex items-center justify-between gap-6 lg:gap-10"
+        >
           {/* Brand */}
           <Link
             href="/"
             onClick={(e) => handleNavClick(e, "/")}
-            className="flex items-center gap-2 font-bold text-xl tracking-tight group"
+            className="flex items-center gap-2 font-bold text-xl tracking-tight group shrink-0"
             aria-label={t.nav.logoAlt}
           >
             <Image
               src="/logo.webp"
               priority
               alt="Logo"
-              width={116}
-              height={45}
-            // className="object-contain w-[116px] h-auto"
+              width={108}
+              height={42}
+              className="object-contain h-8 md:h-9 w-auto"
             />
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
+          <nav className="hidden md:flex items-center gap-5 lg:gap-7 text-sm font-medium">
             {navLinks.map((link) => {
               if (link.hasDropdown) {
                 return (
@@ -157,16 +162,14 @@ export default function Navbar() {
                       href={link.href}
                       onClick={(e) => handleNavClick(e, link.href)}
                       className={[
-                        "relative pb-0.5 text-[var(--color-primary)] transition-colors duration-200 hover:text-[var(--color-secondary)] flex items-center gap-1.5 cursor-pointer",
-                        "after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-current",
-                        "after:transition-all after:duration-300 hover:after:w-full",
+                        "relative text-[var(--color-primary)]/90 transition-colors duration-200 hover:text-[var(--color-secondary)] flex items-center gap-1 cursor-pointer whitespace-nowrap",
                       ].join(" ")}
                     >
                       <span>{link.label}</span>
                       <HiChevronDown
-                        className={`text-xs transition-transform duration-200 ${activeDropdown === link.href
+                        className={`text-[11px] transition-transform duration-200 ${activeDropdown === link.href
                           ? "rotate-180 text-[var(--color-secondary)]"
-                          : "opacity-80"
+                          : "opacity-70"
                           }`}
                       />
                     </a>
@@ -174,18 +177,18 @@ export default function Navbar() {
                     <AnimatePresence>
                       {activeDropdown === link.href && (
                         <m.div
-                          initial={{ opacity: 0, y: 12, scale: 0.96 }}
+                          initial={{ opacity: 0, y: 10, scale: 0.96 }}
                           animate={{ opacity: 1, y: 0, scale: 1 }}
-                          exit={{ opacity: 0, y: 8, scale: 0.96 }}
+                          exit={{ opacity: 0, y: 6, scale: 0.96 }}
                           transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-                          className="absolute top-full left-1/2 -translate-x-1/2 mt-2 min-w-[210px] rounded-2xl bg-white border border-[var(--color-outline-variant)]/50 shadow-clinical-lg p-1.5 z-50 overflow-hidden text-center"
+                          className="absolute top-full left-1/2 -translate-x-1/2 mt-2.5 min-w-[200px] rounded-xl bg-white border border-[var(--color-outline-variant)]/40 shadow-clinical-lg p-1.5 z-50 overflow-hidden text-center"
                         >
                           {link.dropdownItems?.map((item) => (
                             <a
                               key={item.href}
                               href={item.href}
                               onClick={(e) => handleNavClick(e, item.href)}
-                              className="block px-4 py-2.5 text-xs md:text-sm font-medium text-[var(--color-primary)] hover:text-[var(--color-secondary)] hover:bg-[var(--color-secondary)]/5 rounded-xl transition-all duration-200 whitespace-nowrap"
+                              className="block px-4 py-2 text-xs md:text-[13px] font-medium text-[var(--color-primary)] hover:text-[var(--color-secondary)] hover:bg-[var(--color-secondary)]/5 rounded-lg transition-all duration-200 whitespace-nowrap"
                             >
                               {item.label}
                             </a>
@@ -203,9 +206,7 @@ export default function Navbar() {
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
                   className={[
-                    "relative pb-0.5 text-[var(--color-primary)] transition-colors duration-200 hover:text-[var(--color-secondary)]",
-                    "after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-current",
-                    "after:transition-all after:duration-300 hover:after:w-full",
+                    "relative text-[var(--color-primary)]/90 transition-colors duration-200 hover:text-[var(--color-secondary)] whitespace-nowrap",
                   ].join(" ")}
                 >
                   {link.label}
@@ -215,7 +216,7 @@ export default function Navbar() {
           </nav>
 
           {/* Actions */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1.5 shrink-0">
             <button
               onClick={toggleLocale}
               id="nav-lang-toggle"
@@ -231,30 +232,30 @@ export default function Navbar() {
             {/* Mobile menu toggle */}
             <button
               className={[
-                "md:hidden p-2 rounded-md transition-colors",
+                "md:hidden h-10 w-10 flex items-center justify-center rounded-md transition-colors hover:bg-[var(--color-surface-container-low)]",
                 "text-[var(--color-primary)]",
               ].join(" ")}
               onClick={() => setMenuOpen((o) => !o)}
               aria-label={t.nav.toggleMenu}
             >
               {menuOpen ? (
-                <HiXMark className="text-2xl" />
+                <HiXMark className="text-xl" />
               ) : (
-                <HiBars3 className="text-2xl" />
+                <HiBars3 className="text-xl" />
               )}
             </button>
           </div>
-        </div>
+        </m.div>
 
         {/* Mobile Dropdown */}
         <AnimatePresence>
           {menuOpen && (
             <m.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
+              initial={{ opacity: 0, y: -6, height: 0 }}
+              animate={{ opacity: 1, y: 0, height: "auto" }}
+              exit={{ opacity: 0, y: -6, height: 0 }}
               transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-              className="md:hidden bg-[var(--color-surface)]/98 backdrop-blur-md border-t border-[var(--color-outline-variant)]/20 px-6 py-4 flex flex-col gap-3 overflow-hidden"
+              className="md:hidden mt-2 rounded-lg bg-white/98 backdrop-blur-md shadow-[0_12px_32px_rgba(0,16,38,0.16)] border border-[var(--color-outline-variant)]/30 px-5 py-4 flex flex-col gap-3 overflow-hidden"
             >
               {navLinks.map((link) => {
                 if (link.hasDropdown) {
@@ -318,6 +319,6 @@ export default function Navbar() {
           )}
         </AnimatePresence>
       </header>
-    </LazyMotion>
+    </LazyMotion >
   );
 }

@@ -13,7 +13,7 @@ export default function HeroSection() {
   return (
     <LazyMotion features={domAnimation} strict>
       <section
-        className="relative min-h-[calc(100vh-4rem)] flex items-end pb-24 pt-16 overflow-hidden bg-[var(--color-primary)]"
+        className="relative min-h-screen flex items-end pb-24 pt-24 overflow-hidden bg-[var(--color-primary)]"
         aria-label="Hero"
       >
         {/* Background video */}

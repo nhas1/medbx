@@ -311,6 +311,179 @@ details summary::-webkit-details-marker {
   display: none;
 }
 
+/* ─── Preloader & MEDBX Animated Logo ──────────────────────── */
+.preloader-wave-bg {
+  background: linear-gradient(135deg, #001026 0%, #0b2545 45%, #006971 100%);
+}
+
+.preloader-wave-layer {
+  position: absolute;
+  inset: -45%;
+  pointer-events: none;
+  border-radius: 42%;
+  will-change: transform;
+}
+
+.preloader-wave-1 {
+  background: linear-gradient(
+    125deg,
+    rgba(0, 105, 113, 0.36) 0%,
+    rgba(89, 216, 229, 0.14) 50%,
+    transparent 100%
+  );
+  transform: rotate(-18deg) translate3d(-8%, 18%, 0);
+  animation: preloader-drift-1 6s cubic-bezier(0.77, 0, 0.175, 1) infinite alternate;
+}
+
+.preloader-wave-2 {
+  background: linear-gradient(
+    140deg,
+    transparent 15%,
+    rgba(11, 37, 69, 0.55) 55%,
+    rgba(0, 16, 38, 0.72) 100%
+  );
+  transform: rotate(12deg) translate3d(12%, -16%, 0);
+  animation: preloader-drift-2 7s cubic-bezier(0.77, 0, 0.175, 1) infinite alternate;
+}
+
+.preloader-wave-3 {
+  background: linear-gradient(
+    115deg,
+    rgba(135, 243, 255, 0.08) 0%,
+    rgba(0, 105, 113, 0.24) 52%,
+    transparent 85%
+  );
+  transform: rotate(-28deg) translate3d(6%, 28%, 0);
+  animation: preloader-drift-3 5.5s cubic-bezier(0.77, 0, 0.175, 1) infinite alternate;
+}
+
+@keyframes preloader-drift-1 {
+  from {
+    transform: rotate(-18deg) translate3d(-8%, 18%, 0) scale(1);
+  }
+  to {
+    transform: rotate(-14deg) translate3d(4%, 12%, 0) scale(1.06);
+  }
+}
+
+@keyframes preloader-drift-2 {
+  from {
+    transform: rotate(12deg) translate3d(12%, -16%, 0) scale(1);
+  }
+  to {
+    transform: rotate(16deg) translate3d(4%, -8%, 0) scale(1.05);
+  }
+}
+
+@keyframes preloader-drift-3 {
+  from {
+    transform: rotate(-28deg) translate3d(6%, 28%, 0) scale(1);
+  }
+  to {
+    transform: rotate(-22deg) translate3d(-4%, 20%, 0) scale(1.07);
+  }
+}
+
+@keyframes medbx-letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.medbx-letter-reveal {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: medbx-letter-in 0.55s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+@keyframes medbx-ecg-stroke {
+  from {
+    stroke-dashoffset: 240;
+    opacity: 0.2;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes medbx-ecg-breathe {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
+.medbx-ecg-draw {
+  stroke-dasharray: 240;
+  stroke-dashoffset: 240;
+  opacity: 0;
+  animation:
+    medbx-ecg-stroke 0.72s cubic-bezier(0.23, 1, 0.32, 1) forwards,
+    medbx-ecg-breathe 1.6s ease-in-out 1.1s infinite;
+}
+
+@keyframes medbx-forum-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.medbx-forum-reveal {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: medbx-forum-in 0.5s cubic-bezier(0.23, 1, 0.32, 1) 420ms forwards;
+}
+
+@keyframes preloader-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.preloader-progress-bar {
+  transform: scaleX(0);
+  animation: preloader-progress 1.4s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader-wave-layer {
+    animation: none;
+  }
+  .medbx-letter-reveal,
+  .medbx-forum-reveal {
+    animation: medbx-ecg-breathe 0.3s ease forwards;
+    opacity: 1;
+    transform: none;
+  }
+  .medbx-ecg-draw {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  .preloader-progress-bar {
+    animation: none;
+    transform: scaleX(1);
+  }
+}
+
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
