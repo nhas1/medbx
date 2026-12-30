@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { LazyMotion, domAnimation, m, AnimatePresence, useReducedMotion } from "framer-motion";
+import { LazyMotion, domAnimation, m, AnimatePresence } from "framer-motion";
 import { HiLanguage, HiBars3, HiXMark, HiChevronDown } from "react-icons/hi2";
 import { useLanguage } from "../context/LanguageContext";
 

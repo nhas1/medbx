@@ -13,7 +13,7 @@ export default function HeroSection() {
   return (
     <LazyMotion features={domAnimation} strict>
       <section
-        className="relative min-h-screen flex items-end pb-24 pt-24 overflow-hidden bg-[var(--color-primary)]"
+        className="relative min-h-screen flex items-end pb-36 md:pb-42 pt-28 overflow-hidden bg-[var(--color-primary)]"
         aria-label="Hero"
       >
         {/* Background video */}
@@ -48,29 +48,23 @@ export default function HeroSection() {
         </div>
 
         {/* Content */}
-        <div className="relative z-10 max-w-[1440px] mx-auto px-8 md:px-10 w-full">
-          <div className="flex flex-col lg:flex-row justify-between items-end gap-16">
+        <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 w-full">
+          <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-8 lg:gap-10">
             {/* Main copy — visible in HTML immediately for fast FCP/LCP */}
-            <div className="flex flex-col gap-6 max-w-2xl">
-              <h1 className="text-[clamp(2.25rem,4.5vw,3.4rem)] leading-[1.1] text-white font-bold tracking-tight">
+            <div className="flex flex-col gap-3 lg:gap-4 max-w-2xl">
+              <h1 className="text-[clamp(1.75rem,3.6vw,2.5rem)] lg:text-[clamp(2.25rem,4.5vw,3.4rem)] leading-[1.15] lg:leading-[1.1] text-white font-bold tracking-tight">
                 {t.hero.headlineStart}{" "}
-                <div className="text-gradient-teal">
+                <div className="text-gradient-teal pb-1.5 lg:pb-4">
                   {t.hero.headlineHighlight}
                 </div>
               </h1>
 
-              <p className="text-white/80 text-lg leading-relaxed max-w-xl">
+              <p className="text-white/80 text-sm sm:text-base lg:text-lg leading-relaxed max-w-xl">
                 {t.hero.description}
               </p>
 
-              {/* Location badge */}
-              <div className="flex items-center gap-2 text-white/70 text-sm font-medium">
-                <LuCalendarDays className="text-base text-[var(--color-secondary-fixed)]" />
-                <span>{t.hero.locationBadge}</span>
-              </div>
-
               {/* CTAs */}
-              <div className="flex flex-wrap gap-4 mt-2">
+              <div className="flex flex-wrap gap-3 lg:gap-4 mt-1 lg:mt-2">
                 <Link href="/register/visitor">
                   <m.button
                     id="hero-register-visitor"
@@ -80,7 +74,7 @@ export default function HeroSection() {
                     }}
                     whileTap={{ scale: 0.98 }}
                     transition={{ duration: 0.2, ease: customEase }}
-                    className="bg-white text-[var(--color-primary)] px-8 py-3.5 rounded-md font-semibold hover:bg-white/90 cursor-pointer"
+                    className="bg-white text-[var(--color-primary)] text-sm lg:text-base px-5 py-2.5 sm:px-6 sm:py-3 lg:px-8 lg:py-3.5 rounded-md font-semibold hover:bg-white/90 cursor-pointer"
                   >
                     {t.hero.registerVisitor}
                   </m.button>
@@ -95,7 +89,7 @@ export default function HeroSection() {
                     }}
                     whileTap={{ scale: 0.98 }}
                     transition={{ duration: 0.2, ease: customEase }}
-                    className="bg-transparent border border-white/40 text-white px-8 py-3.5 rounded-md font-semibold cursor-pointer"
+                    className="bg-transparent border border-white/40 text-white text-sm lg:text-base px-5 py-2.5 sm:px-6 sm:py-3 lg:px-8 lg:py-3.5 rounded-md font-semibold cursor-pointer"
                   >
                     {t.hero.participateSponsor}
                   </m.button>
@@ -103,25 +97,33 @@ export default function HeroSection() {
               </div>
             </div>
 
-            {/* Stats panel */}
-            <div className="grid grid-cols-2 lg:grid-cols-1 gap-6 w-full lg:w-auto lg:min-w-[260px]">
-              {t.hero.stats.map((stat) => (
-                <div key={stat.label} className="border-b border-white/20 pb-4 group">
-                  <p className="text-white/60 text-xs font-semibold uppercase tracking-wider mb-1">
-                    {stat.label}
-                  </p>
-                  <CountUp
-                    from={0}
-                    to={stat.value}
-                    separator=","
-                    direction="up"
-                    duration={.1}
-                    className="text-white text-4xl font-light"
-                    delay={0}
-                  />
-                  <span className="text-white text-4xl font-light">{stat.suffix}</span>
-                </div>
-              ))}
+            {/* Stats & Location panel */}
+            <div className="flex flex-col gap-5 lg:gap-6 w-full lg:w-auto lg:min-w-[320px]">
+              <div className="grid grid-cols-2 gap-4 lg:gap-6 w-full">
+                {t.hero.stats.map((stat) => (
+                  <div key={stat.label} className="border-b border-white/20 pb-3 lg:pb-4 group">
+                    <p className="text-white/60 text-[11px] lg:text-xs font-semibold uppercase tracking-wider mb-1">
+                      {stat.label}
+                    </p>
+                    <CountUp
+                      from={0}
+                      to={stat.value}
+                      separator=","
+                      direction="up"
+                      duration={.1}
+                      className="text-white text-2xl sm:text-3xl lg:text-4xl font-light"
+                      delay={0}
+                    />
+                    <span className="text-white text-2xl sm:text-3xl lg:text-4xl font-light">{stat.suffix}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Location badge */}
+              <div className="flex items-center gap-2.5 lg:gap-3 text-white/95 text-xs sm:text-sm lg:text-lg font-semibold bg-white/5 border border-white/15 backdrop-blur-sm rounded-xl px-3.5 py-2.5 lg:px-4 lg:py-3">
+                <LuCalendarDays className="text-lg lg:text-2xl text-[var(--color-secondary-fixed)] shrink-0" />
+                <span>{t.hero.locationBadge}</span>
+              </div>
             </div>
           </div>
         </div>

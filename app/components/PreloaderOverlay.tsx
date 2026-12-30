@@ -74,18 +74,18 @@ function getTargetClipPath(): string {
       const right = Math.max(0, Math.round(window.innerWidth - rect.right));
       const bottom = Math.max(0, Math.round(window.innerHeight - rect.bottom));
       const left = Math.max(0, Math.round(rect.left));
-      return `inset(${top}px ${right}px ${bottom}px ${left}px round 8px)`;
+      const radius = Math.round(Math.min(rect.width, rect.height) / 2);
+      return `inset(${top}px ${right}px ${bottom}px ${left}px round ${radius}px)`;
     }
   }
 
-  // Fallback for routes without VideoWidget: bottom-right 176x240 portrait card
-  const fallbackW = Math.min(176, window.innerWidth - 32);
-  const fallbackH = Math.min(240, window.innerHeight - 32);
-  const right = 16;
-  const bottom = 16;
-  const top = Math.max(0, window.innerHeight - fallbackH - bottom);
-  const left = Math.max(0, window.innerWidth - fallbackW - right);
-  return `inset(${top}px ${right}px ${bottom}px ${left}px round 8px)`;
+  // Fallback for routes without VideoWidget: bottom-right circular bubble
+  const fallbackSize = 128;
+  const right = 20;
+  const bottom = 20;
+  const top = Math.max(0, window.innerHeight - fallbackSize - bottom);
+  const left = Math.max(0, window.innerWidth - fallbackSize - right);
+  return `inset(${top}px ${right}px ${bottom}px ${left}px round 64px)`;
 }
 
 export default function PreloaderOverlay() {
