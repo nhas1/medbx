@@ -121,10 +121,10 @@ export default function Navbar() {
     <LazyMotion features={domAnimation} strict>
       <header
         className={[
-          "fixed top-0 left-0 right-0 z-50 bg-white shadow-clinical border-b border-[var(--color-outline-variant)]/30",
+          "relative z-50 bg-white shadow-clinical border-b border-[var(--color-outline-variant)]/30",
         ].join(" ")}
       >
-        <div className="max-w-[1440px] mx-auto px-8 md:px-10 h-20 flex items-center justify-between">
+        <div className="max-w-[1440px] mx-auto px-8 md:px-10 h-16 flex items-center justify-between">
           {/* Brand */}
           <Link
             href="/"
@@ -136,10 +136,9 @@ export default function Navbar() {
               src="/logo.webp"
               priority
               alt="Logo"
-              width={120}
-              height={47}
-              className="object-contain w-[144px] h-auto"
-              sizes="144px"
+              width={116}
+              height={45}
+            // className="object-contain w-[116px] h-auto"
             />
           </Link>
 

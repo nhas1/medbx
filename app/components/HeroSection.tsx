@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { LazyMotion, domAnimation, m } from "framer-motion";
 import { LuCalendarDays } from "react-icons/lu";
@@ -14,21 +13,22 @@ export default function HeroSection() {
   return (
     <LazyMotion features={domAnimation} strict>
       <section
-        className="relative min-h-screen flex items-end pb-24 pt-32 overflow-hidden bg-[var(--color-primary)]"
+        className="relative min-h-[calc(100vh-4rem)] flex items-end pb-24 pt-16 overflow-hidden bg-[var(--color-primary)]"
         aria-label="Hero"
       >
-        {/* Background image — optimized WebP with fetchPriority high for instant LCP */}
+        {/* Background video */}
         <div className="absolute inset-0 z-0 opacity-50">
-          <Image
-            src="/bg.webp"
-            alt="Medical conference background"
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            aria-hidden="true"
             className="w-full h-full object-cover mix-blend-overlay"
-            fill
-            priority
-            fetchPriority="high"
-            sizes="100vw"
-            quality={80}
-          />
+          >
+            <source src="/bg_vid.mp4" type="video/mp4" />
+          </video>
           {/* Gradient overlay */}
           <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-primary)] via-[var(--color-primary)]/50 to-transparent" />
         </div>
@@ -126,6 +126,6 @@ export default function HeroSection() {
           </div>
         </div>
       </section>
-    </LazyMotion>
+    </LazyMotion >
   );
 }
